@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Caller or customer full name when explicitly stated."
+    },
+    "email": {
+      "type": "string",
+      "description": "Email address when explicitly stated."
+    },
+    "phone": {
+      "type": "string",
+      "description": "Phone number or callback number when explicitly stated."
+    },
+    "intent": {
+      "type": "string",
+      "enum": ["sales", "support", "billing", "scheduling", "other"],
+      "description": "The caller's primary reason for calling."
+    },
+    "preferred_contact_time": {
+      "type": "string",
+      "description": "Preferred callback or follow-up time."
+    },
+    "urgency": {
+      "type": "string",
+      "enum": ["low", "normal", "high"]
+    },
+    "notes": {
+      "type": "string",
+      "description": "Short factual notes explicitly stated by the caller."
+    }
+  },
+  "additionalProperties": false
+}

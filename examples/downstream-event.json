@@ -1,0 +1,15 @@
+{
+  "id": "evt_example",
+  "type": "field.delta",
+  "callId": "call_example",
+  "sequence": 3,
+  "occurredAt": "2026-08-21T12:00:00.000Z",
+  "payload": {
+    "delta": {
+      "intent": "support"
+    },
+    "state": {
+      "intent": "support"
+    }
+  }
+}
