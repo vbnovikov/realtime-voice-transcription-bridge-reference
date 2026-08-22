@@ -47,6 +47,8 @@ export class VoiceBridgeSession {
     }
 
     if (event.event === "stop") {
+      // Probe connections and empty socket closes should not create model
+      // sessions or downstream lifecycle events.
       if (!this.started) return;
 
       this.options.modelSession.close();
@@ -75,6 +77,8 @@ export class VoiceBridgeSession {
     }
 
     if (event.type === "structured.delta") {
+      // Consumers get both the low-latency delta and the accumulated state so
+      // they can render corrections without rebuilding state from event history.
       const result = this.accumulator.apply(event.delta);
 
       if (Object.keys(result.changed).length === 0) return;

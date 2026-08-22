@@ -49,6 +49,8 @@ function loadJsonFile(path: string): Record<string, unknown> {
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   const parsed = configSchema.parse(env);
 
+  // Local defaults make demos easy, but production should never silently run
+  // without an explicit realtime credential.
   if (parsed.NODE_ENV === "production" && !parsed.REALTIME_API_KEY) {
     throw new Error("REALTIME_API_KEY is required in production.");
   }

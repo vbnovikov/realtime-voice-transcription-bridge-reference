@@ -5,6 +5,8 @@ export class StateAccumulator {
     const changed: Record<string, unknown> = {};
 
     for (const [key, value] of Object.entries(delta)) {
+      // Ignore no-op values so partial model corrections do not accidentally
+      // erase fields a downstream workflow may already be reviewing.
       if (value === null || value === undefined || value === "") continue;
       if (this.state[key] === value) continue;
 

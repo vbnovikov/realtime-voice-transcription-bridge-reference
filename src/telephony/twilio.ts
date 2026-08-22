@@ -10,6 +10,7 @@ function getString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
+// TwiML is XML, and the stream URL includes provider-supplied call metadata.
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -86,6 +87,8 @@ export function parseTwilioMediaMessage(raw: string, fallback: Partial<CallConte
   let input: Record<string, unknown>;
 
   try {
+    // Provider WebSocket frames are the external trust boundary; normalize
+    // them before the bridge or model adapter sees any provider-specific shape.
     input = JSON.parse(raw) as Record<string, unknown>;
   } catch {
     return null;

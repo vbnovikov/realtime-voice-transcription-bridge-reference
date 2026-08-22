@@ -68,6 +68,8 @@ export function createBridgeServer(dependencies: ServerDependencies) {
         streamPath: dependencies.config.streamPath
       });
 
+      // The voice webhook only returns routing instructions; secrets and
+      // business state stay server-side instead of being embedded in TwiML.
       sendXml(response, 200, twiml);
       return;
     }
@@ -103,6 +105,8 @@ export function createBridgeServer(dependencies: ServerDependencies) {
   server.on("upgrade", (request, socket, head) => {
     const url = getUrl(request);
 
+    // Keep WebSocket upgrades scoped to the media stream endpoint instead of
+    // exposing every HTTP route as a long-lived socket entry point.
     if (url.pathname !== dependencies.config.streamPath) {
       socket.destroy();
       return;

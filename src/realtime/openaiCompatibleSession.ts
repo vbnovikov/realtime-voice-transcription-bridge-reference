@@ -99,6 +99,8 @@ export class OpenAICompatibleRealtimeSession implements RealtimeModelSession {
   }
 
   appendAudio(audioBase64: string): void {
+    // Audio conversion belongs in the telephony adapter; this model boundary
+    // expects the configured realtime input format.
     this.send({
       audio: audioBase64,
       type: "input_audio_buffer.append"
@@ -110,6 +112,8 @@ export class OpenAICompatibleRealtimeSession implements RealtimeModelSession {
   }
 
   private sendSessionUpdate(): void {
+    // The tool schema is configuration, not product code, so the bridge can be
+    // reused for different intake workflows without changing the model client.
     this.send({
       session: {
         input_audio_format: this.options.inputAudioFormat,

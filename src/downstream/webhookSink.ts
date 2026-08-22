@@ -16,6 +16,8 @@ export class WebhookEventSink implements DownstreamEventSink {
     const timestampSeconds = Math.floor((this.options.now || Date.now)() / 1000);
     const response = await (this.options.fetchImpl || fetch)(this.options.url, {
       body,
+      // Downstream receivers can verify the source and replay window without
+      // trusting the network path between this bridge and the business system.
       headers: signedWebhookHeaders({
         body,
         secret: this.options.signingSecret,
