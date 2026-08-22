@@ -4,7 +4,7 @@ Generic reference bridge for taking a live telephony media stream, forwarding au
 
 It is intentionally not tied to one CRM, one domain, or one extraction schema. Twilio is included as the first telephony adapter, but the internal bridge contracts are provider-neutral so teams can add SIP, browser WebRTC, contact-center, or recording-file adapters later.
 
-## Happy Path
+## Reference call flow
 
 ```text
 Inbound call
@@ -141,7 +141,3 @@ To adapt this repo:
 2. Update the extraction instructions in [src/realtime/instructions.ts](src/realtime/instructions.ts) if needed.
 3. Point `DOWNSTREAM_WEBHOOK_URL` at your workflow, CRM, queue, or event bus.
 4. Verify webhook signatures in the receiver.
-
-## Suggested GitHub topics
-
-`realtime`, `voice`, `websockets`, `twilio`, `openai-realtime`, `transcription`, `streaming-audio`, `signed-webhooks`, `typescript`, `event-driven`, `integration-patterns`, `serverless-ready`
